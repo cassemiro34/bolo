@@ -1,0 +1,67 @@
+
+# 🎓 Calculadora de Média de Vários Alunos
+def calcular_media(notas):
+    """Calcula a média aritmética das notas."""
+    return sum(notas) / len(notas)
+
+def main():
+    print("=== Calculadora de Média de Alunos ===")
+    alunos = {}
+
+    while True:
+        nome = input("\nDigite o nome do aluno (ou 'sair' para encerrar): ").strip().title()
+        if nome.lower() == "sair":
+            break
+
+        try:
+            qtd_notas = int(input(f"Quantas notas {nome} possui? "))
+        except ValueError:
+            print("Por favor, insira um número inteiro válido.")
+            continue
+
+        notas = []
+        for i in range(qtd_notas):
+            while True:
+                try:
+                    nota = float(input(f"Digite a nota {i+1} de {nome}: "))
+                    if 0 <= nota <= 10:
+                        notas.append(nota)
+                        break
+                    else:
+                        print("A nota deve estar entre 0 e 10.")
+                except ValueError:
+                    print("Por favor, insira um número válido.")
+
+        media = calcular_media(notas)
+        alunos[nome] = {
+            "notas": notas,
+            "media": media
+        }
+
+        print(f"✅ Média de {nome}: {media:.2f}")
+
+    # Exibir boletim completo
+    print("\n=== 📋 Boletim Final ===")
+    if not alunos:
+        print("Nenhum aluno foi cadastrado.")
+        return
+
+    for nome, dados in alunos.items():
+        media = dados["media"]
+        if media >= 7:
+            situacao = "Aprovado ✅"
+        elif media >= 5:
+            situacao = "Recuperação ⚠️"
+        else:
+            situacao = "Reprovado ❌"
+
+        print(f"\nAluno: {nome}")
+        print(f"Notas: {dados['notas']}")
+        print(f"Média: {media:.2f}")
+        print(f"Situação: {situacao}")
+
+    print("\nPrograma finalizado. 👋")
+
+if __name__ == "__main__":
+    main()
+
